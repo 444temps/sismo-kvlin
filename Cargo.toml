@@ -1,0 +1,29 @@
+[package]
+name = "kvlin"
+version = "1.2.1"
+edition = "2021"
+rust-version = "1.75"
+description = "Linearizability checker for key/value register histories (read, write, CAS, swap, fetch-add), dependency-free"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+
+[features]
+# Diagnostic events of the search (src/trace.rs). Off by default.
+trace = []
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+panic = "unwind"
+
+[profile.test]
+opt-level = 2
+
+[[bin]]
+name = "kvlin"
+path = "src/main.rs"
+
+[[example]]
+name = "trace_case"
+required-features = ["trace"]
